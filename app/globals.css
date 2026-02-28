@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+:root {
+  /* Cinematic Aesthetic Dark Mode - Forced */
+  --bg-void: #05070f;
+  /* deepest background */
+  --bg-base: #0b0f1a;
+  /* page background */
+  --bg-surface: #111827;
+  /* card surfaces */
+  --bg-elevated: #1a2236;
+  /* hover/active surfaces */
+
+  --accent-primary: #6366f1;
+  /* indigo — CTAs, active */
+  --accent-violet: #8b5cf6;
+  /* violet — glow, gradients */
+  --accent-cyan: #06b6d4;
+  /* cyan — data highlights */
+  --accent-emerald: #10b981;
+  /* green — completed, success */
+  --accent-amber: #f59e0b;
+  /* amber — warnings, scores */
+  --accent-rose: #f43f5e;
+  /* rose — errors, no-hire */
+
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted: #475569;
+  --text-ghost: #1e293b;
+
+  --glass-border: rgba(255, 255, 255, 0.07);
+  --glass-fill: rgba(255, 255, 255, 0.03);
+  --glass-hover: rgba(255, 255, 255, 0.06);
+}
+
+body {
+  color: var(--text-primary);
+  background-color: var(--bg-void);
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  letter-spacing: -0.01em;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+/* Glass Card Standard */
+.glass-card {
+  background: var(--glass-fill);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(24px) saturate(180%);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.04) inset,
+    0 20px 60px rgba(0, 0, 0, 0.5),
+    0 1px 0 rgba(255, 255, 255, 0.08) inset;
+  border-radius: 20px;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-card-hover:hover {
+  border-color: rgba(255, 255, 255, 0.14);
+  transform: translateY(-2px);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.04) inset,
+    0 20px 60px rgba(0, 0, 0, 0.6),
+    0 4px 12px rgba(99, 102, 241, 0.1),
+    0 1px 0 rgba(255, 255, 255, 0.12) inset;
+}
+
+.data-mono {
+  font-family: var(--font-mono), monospace;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+.label-caps {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
